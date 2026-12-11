@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Menú digital estático del restaurante María Félix, publicado en `mariafelix.online` (Cloudflare Pages desde `hurtix/mariafelix`, rama `main`, sin build, output `/`). HTML + CSS + JS plano. Sin npm ni framework: no introducir ninguno. Comentarios y textos en español, con tildes y ñ correctas.
+Menú digital estático del restaurante María Félix, publicado en `mariafelix.online` (Worker de Cloudflare con assets estáticos, desplegado a mano con `wrangler deploy --name mariafelix --assets <carpeta>` desde una copia limpia del commit; sin conexión a Git; repo `hurtix/mariafelix`, rama `main`). HTML + CSS + JS plano. Sin npm ni framework: no introducir ninguno. Comentarios y textos en español, con tildes y ñ correctas.
 
 ## Comandos
 
@@ -28,6 +28,8 @@ style.css        # estilos propios; ya no hay Bootstrap ni jQuery
 - "Menú del día" es una sección y un slide extra que no está en `categorias`: se genera desde `menuDelDia` (incluye `icono`). Con `precio: null` no se muestra precio.
 - Una categoría puede llevar `imagenTitulo` (hoy "Para los chavitos" con `img/elChavo.png`) y entonces usa un título simple en lugar de `h1.deco`.
 - Si `fetch` falla se oculta la barra y se muestra "No se pudo cargar el menú".
+- Preloader: mientras se lee la hoja, `iniciarPreloader` recorre los iconos de las categorías (una vuelta, negro, sin círculo) y luego el menú entra con fade-in (`.aparece`).
+- Barra de categorías: su animación va ligada al scroll con la variable `--p` (0 grande, 1 compacta/pegada), calculada en `actualizarBarra`; el CSS interpola todo con `calc()`. Al pegarse aparece el logo y el nombre pasa a texto curvo SVG (`crearArco`). El scroll-spy marca `.activo` en el slide actual.
 - El scroll suave es nativo, con delegación de eventos sobre `document` porque los enlaces se generan dinámicamente.
 
 ## Reglas a respetar

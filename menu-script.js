@@ -32,6 +32,43 @@ const crearIcono = (src, ancho) => {
     return img;
 };
 
+// Nombre curvo alrededor del círculo (solo se ve con la barra pegada). Medidas en unidades del viewBox 70×70,
+// donde el círculo del icono tiene radio 24. El texto sigue el arco inferior, con las letras hacia el centro.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const RADIO_ARCO = 33.3; // línea base del texto: radio del círculo (24) + holgura (3) + altura de mayúscula (~6)
+const crearArco = (id, nombre) => {
+    const svgEl = (tag, atributos) => {
+        const nodo = document.createElementNS(SVG_NS, tag);
+        Object.entries(atributos).forEach(([k, v]) => nodo.setAttribute(k, v));
+        return nodo;
+    };
+    const r = RADIO_ARCO;
+    const svg = svgEl('svg', { class: 'slide-arco', viewBox: '0 0 70 70', 'aria-hidden': 'true' });
+    // Circunferencia completa que arranca a la izquierda y baja en sentido antihorario: el 25 % es el punto más bajo
+    svg.append(svgEl('path', {
+        id: `arco-${id}`,
+        d: `M ${35 - r} 35 A ${r} ${r} 0 1 0 ${35 + r} 35 A ${r} ${r} 0 1 0 ${35 - r} 35`,
+        fill: 'none',
+    }));
+    const texto = svgEl('text', {});
+    const sobreArco = svgEl('textPath', { href: `#arco-${id}`, startOffset: '25%', 'text-anchor': 'middle' });
+    sobreArco.textContent = nombre;
+    texto.append(sobreArco);
+    svg.append(texto);
+    return svg;
+};
+
+// Si un nombre es demasiado largo para su arco (~240°), se comprime para que no se cierre sobre sí mismo
+const ajustarArcos = () => {
+    const maximo = 2 * Math.PI * RADIO_ARCO * (240 / 360);
+    document.querySelectorAll('.slide-arco textPath').forEach((tp) => {
+        if (tp.getComputedTextLength() > maximo) {
+            tp.setAttribute('textLength', maximo.toFixed(1));
+            tp.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+    });
+};
+
 // Slide del carrusel: enlace a la sección con su icono y nombre
 const crearSlide = (id, icono, nombre) => {
     const slide = el('div', 'slide-categoria');
@@ -40,7 +77,7 @@ const crearSlide = (id, icono, nombre) => {
     // El círculo (fondo y borde) es el span; el filtro del estado activo solo afecta a la imagen
     const circulo = el('span', 'slide-icono');
     circulo.append(crearIcono(icono, 50));
-    enlace.append(circulo, ` ${nombre} `);
+    enlace.append(circulo, el('span', 'slide-nombre', nombre.replace(/ Y /gi, ' Y\u00a0')), crearArco(id, nombre));
     slide.append(enlace);
     return slide;
 };
@@ -49,7 +86,9 @@ const crearSlide = (id, icono, nombre) => {
 const crearProducto = (p) => {
     const item = el('div', 'item-producto');
     const fila = el('div', 'item-fila');
-    fila.append(el('span', 'item-titulo', p.producto), el('span', 'item-precio', formatearPrecio(p.precio)));
+    const puntos = el('span', 'item-puntos');
+    puntos.setAttribute('aria-hidden', 'true'); // decorativo
+    fila.append(el('span', 'item-titulo', p.producto), puntos, el('span', 'item-precio', formatearPrecio(p.precio)));
     item.append(fila, el('span', 'descripcion', p.descripcion));
     return item;
 };
@@ -113,8 +152,10 @@ const terminarCarga = () => {
     const menu = document.getElementById('menu');
     menu.replaceChildren();
     menu.removeAttribute('aria-busy');
+    document.querySelector('.cuerpo').classList.add('aparece'); // fundido de entrada del menú (CSS)
     document.querySelector('.top-bar').hidden = false;
     document.querySelector('.colophon').hidden = false;
+    actualizarBarra(); // la página puede abrirse ya con scroll (recarga)
 };
 
 // Resalta en el carrusel la categoría que se está viendo (scroll-spy)
@@ -216,6 +257,7 @@ const renderizarMenu = (datos) => {
     document.getElementById('horario').textContent = datos.horario;
     iniciarCarrusel();
     iniciarResaltado();
+    document.fonts.ready.then(ajustarArcos); // la medida del texto depende de la fuente ya cargada
 };
 
 const mostrarError = () => {
@@ -330,12 +372,44 @@ const aplicarHoja = async (datos) => {
     }
 };
 
+// Preloader: pasa rápido por todos los iconos de las categorías (una sola vuelta) y deja el último a la vista.
+// Devuelve una promesa que se cumple al terminar la vuelta.
+const PASO_PRELOADER = 80; // ms por icono
+const iniciarPreloader = (iconos) => {
+    const contenedor = document.querySelector('.cargando');
+    const aro = contenedor && contenedor.querySelector('.cargando-aro');
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!aro || !iconos.length || sinMovimiento) return Promise.resolve();
+
+    iconos.forEach((src) => { new Image().src = src; }); // precarga: evita parpadeos al cambiar
+    const img = crearIcono(iconos[0], 50);
+    const circulo = el('span', 'cargando-icono');
+    circulo.append(img);
+    aro.replaceWith(circulo);
+
+    return new Promise((resolver) => {
+        let i = 0;
+        const reloj = setInterval(() => {
+            i += 1;
+            if (i >= iconos.length) {
+                clearInterval(reloj);
+                resolver();
+                return;
+            }
+            img.src = iconos[i];
+        }, PASO_PRELOADER);
+    });
+};
+
 const cargarMenu = async () => {
     try {
         const respuesta = await fetch(RUTA_MENU);
         if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
         const datos = await respuesta.json();
-        await aplicarHoja(datos);
+        const iconos = [...new Set([...datos.categorias.map((c) => c.icono), datos.menuDelDia && datos.menuDelDia.icono])]
+            .filter(Boolean);
+        const vuelta = iniciarPreloader(iconos); // corre mientras se lee la hoja
+        await Promise.all([aplicarHoja(datos), vuelta]);
         renderizarMenu(datos);
     } catch (error) {
         console.error('Error cargando el menú:', error);
@@ -357,16 +431,36 @@ document.addEventListener('click', (e) => {
     });
 });
 
-// Marca la barra de categorías con .pegado cuando queda fija arriba (para reducir su relleno)
-const iniciarBarraPegada = () => {
-    if (!('IntersectionObserver' in window)) return;
+// Animación de la barra de categorías ligada al scroll: calcula --p (0 = grande, 1 = compacta)
+const RANGO_BARRA = 90; // px de scroll previos a pegarse durante los que la barra se va encogiendo
+let actualizarBarra = () => {}; // la define iniciarBarra; también la usa terminarCarga
+
+const iniciarBarra = () => {
     const barra = document.querySelector('.top-bar');
-    new IntersectionObserver(([entrada]) => {
-        barra.classList.toggle('pegado', !entrada.isIntersecting && entrada.boundingClientRect.top < 0);
-    }).observe(document.getElementById('centinela'));
+    const centinela = document.getElementById('centinela');
+    let anterior = -1;
+    let pendiente = false;
+    actualizarBarra = () => {
+        pendiente = false;
+        // distancia del inicio de la barra al borde superior de la pantalla (0 = justo al pegarse)
+        const distancia = centinela.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, (RANGO_BARRA - distancia) / RANGO_BARRA));
+        if (p === anterior) return;
+        anterior = p;
+        barra.style.setProperty('--p', p.toFixed(3));
+    };
+    const programar = () => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(actualizarBarra);
+    };
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar);
+    window.addEventListener('load', programar);
+    actualizarBarra();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    iniciarBarraPegada();
+    iniciarBarra();
     cargarMenu();
 });

@@ -25,15 +25,16 @@ h1,h2,h3,h4,h5,h6 {color:var(--color-1);font-weight:bold;}
 * {border-color: var(--color-1);}
 .cuerpo {
   background-color: var(--color-2);
+  min-height: 100vh;
+  min-height: 100dvh; /* alto de pantalla: evita el salto del pie al cargar el menú */
 }
 .descripcion {
   font-size: .85rem;
   font-weight: normal;
 }
 .item-fila {
-  display: grid;
-  grid-template-columns: 75% 25%;
-  align-items: center;
+  display: flex;
+  align-items: baseline; /* los puntos y el precio quedan sobre la línea base del título */
 }
 .item-producto {
   padding: 1em 0;
@@ -46,8 +47,20 @@ h1,h2,h3,h4,h5,h6 {color:var(--color-1);font-weight:bold;}
   font-weight: bold;
   letter-spacing: 1px;
 }
+/* Puntos que unen el plato con el precio */
+.item-puntos {
+  --punto: color-mix(in srgb, var(--color-2), black 8%); /* crema del fondo, apenas más oscuro */
+  flex: 1 1 1em;
+  min-width: 1em;
+  height: 3px; /* diámetro del punto */
+  margin: 0 .5em;
+  background: radial-gradient(circle, var(--punto) 1.5px, transparent 1.8px) 0 0 / 9px 3px repeat-x; /* 9px = un punto cada 9px (separación) */
+}
 .item-precio {
-  text-align:right;
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600; /* peso más marcado (antes caía al 300, el más fino que carga la fuente) */
 }
 .item-precio::before {
   content: '$';
@@ -91,6 +104,18 @@ img {
 /* Carrusel de categorías: scroll horizontal nativo con snap */
 .carrusel {
   position: relative;
+  flex: 1;
+  min-width: 0; /* sin esto la pista no puede desbordar y hacer scroll dentro de un contenedor flex */
+}
+/* Logo fijo a la izquierda de la barra: aparece (y crece) al pegarse; el carrusel se desliza a su derecha */
+.barra-logo {
+  flex: none;
+  height: 4rem;
+  width: calc(var(--p) * 3.9rem); /* 0 en su sitio (el logo grande está arriba) -> 3,9rem pegada */
+  margin-right: calc(var(--p) * .5rem);
+  opacity: var(--p);
+  object-fit: contain;
+  filter: grayscale(10) contrast(10); /* mismo tratamiento que el logo grande */
 }
 .carrusel-pista {
   display: flex;
@@ -102,7 +127,7 @@ img {
 }
 .carrusel-pista::-webkit-scrollbar { display: none; }
 .slide-categoria {
-  flex: 0 0 70px; /* ancho fijo = distancia pareja entre iconos; debe caber la palabra más larga (CHIMICHANGAS) */
+  flex: 0 0 var(--ancho-slide);
   scroll-snap-align: start;
   display: flex;
   justify-content: center;
@@ -110,7 +135,7 @@ img {
   text-align: center;
   line-height: 1em;
   padding: 0;
-  font-size: .7rem; /* si se baja el ancho del slide, bajar también esto para que quepa CHIMICHANGAS */
+  font-size: var(--fuente);
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -121,11 +146,11 @@ img {
 .slide-icono {
   display: block;
   box-sizing: border-box;
-  width: 48px;
-  height: 48px; /* mismo alto y ancho + border-radius 50% = círculo perfecto */
+  width: var(--circ);
+  height: var(--circ); /* mismo alto y ancho + border-radius 50% = círculo perfecto */
   margin: 0 auto .5em;
-  padding: 9px;
-  border: 1px solid black;
+  padding: calc(var(--circ) * .19);
+  border: var(--borde) solid black; /* box-sizing: border-box, así el grosor no cambia el diámetro */
   border-radius: 50%;
   transition: background-color .2s, border-color .2s;
 }
@@ -138,6 +163,35 @@ img {
   transition: filter .2s;
 }
 /* Categoría que se está viendo: círculo verde lleno e icono blanco */
+.slide-categoria a {
+  position: relative; /* ancla del texto curvo */
+}
+.slide-nombre {
+  display: block;
+  height: calc(2em - 1.5em * var(--p)); /* alto fijo (no mínimo): 2 líneas en su sitio, .5 al pegarse, donde el nombre va curvo.
+                                           Con min-height el texto recto, aunque invisible, seguía empujando el alto del slide */
+  overflow: hidden;
+  opacity: clamp(0, calc((.7 - var(--p)) * 2.5), 1); /* el texto recto se va entre p .3 y .7 */
+}
+/* Texto curvo alrededor del círculo: aparece entre p .7 y 1 (barra pegada). Crece con el círculo (70/48) */
+.slide-arco {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--circ) / 2); /* centro del círculo del icono */
+  width: calc(var(--circ) * 70 / 48);
+  height: calc(var(--circ) * 70 / 48);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  opacity: clamp(0, calc((var(--p) - .7) * 3.34), 1);
+}
+.slide-arco text {
+  fill: currentColor; /* negro, o verde en la categoría activa */
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
 .slide-categoria.activo a {
   color: var(--color-1);
 }
@@ -182,16 +236,32 @@ img {
   width: 100%;
   padding: 0 .75rem;
 }
-/* Barra de categorías: relleno cómodo en su sitio y pequeño cuando queda pegada arriba (clase .pegado, ver menu-script.js) */
+/* Barra de categorías: animación ligada al scroll, estilo cabecera de WhatsApp.
+   --p va de 0 (grande, en su sitio) a 1 (compacta, pegada arriba); lo calcula menu-script.js
+   según lo cerca que está la barra de pegarse. Todos los tamaños se interpolan entre su valor
+   máximo y mínimo; para cambiar el aspecto basta tocar los pares *-max / *-min. */
 .top-bar.contenedor {
-  padding: 1rem 0;
-  transition: padding .2s, margin-bottom .2s;
+  --p: 0;
+  --circ-max: 72px;    --circ-min: 48px;     /* diámetro del icono */
+  --borde-max: 2px;   --borde-min: 1px;      /* grosor del borde del círculo */
+  --ancho-max: 96px;   --ancho-min: 70px;    /* ancho de cada slide (debe caber CHIMICHANGAS) */
+  --fuente-max: .85rem; --fuente-min: .7rem; /* tamaño del nombre */
+  --relleno-max: 1rem; --relleno-min: .25rem; /* relleno arriba y abajo de la barra */
+  --borde: calc(var(--borde-max) + (var(--borde-min) - var(--borde-max)) * var(--p));
+  --circ: calc(var(--circ-max) + (var(--circ-min) - var(--circ-max)) * var(--p));
+  --ancho-slide: calc(var(--ancho-max) + (var(--ancho-min) - var(--ancho-max)) * var(--p));
+  --fuente: calc(var(--fuente-max) + (var(--fuente-min) - var(--fuente-max)) * var(--p));
+  --relleno: calc(var(--relleno-max) + (var(--relleno-min) - var(--relleno-max)) * var(--p));
+  /* Altura de la barra en cada instante: relleno (x2) + círculo + zona del nombre (margen .5em + reserva de texto,
+     que pasa de 2 líneas a .5 línea al aparecer el texto curvo). Se compara con la altura en p=0 para compensar. */
+  --altura: calc(2 * var(--relleno) + var(--circ) + (2.5 - 1.5 * var(--p)) * var(--fuente));
+  --altura-inicial: calc(2 * var(--relleno-max) + var(--circ-max) + 2.5 * var(--fuente-max));
+  display: flex;
+  align-items: center;
+  padding: var(--relleno) 0;
+  margin-bottom: calc(var(--altura-inicial) - var(--altura)); /* conserva el hueco en el flujo: el contenido de abajo no se mueve */
 }
-.top-bar.contenedor.pegado {
-  padding: .25rem 0;
-  margin-bottom: 1.5rem; /* compensa el relleno perdido (2 × .75rem) para que el contenido no salte */
-}
-/* Centinela justo encima de la barra: cuando sale por arriba, la barra está pegada */
+/* Centinela justo encima de la barra: su distancia al borde superior indica cuánto falta para pegarse */
 #centinela {
   height: 1px;
   margin-bottom: -1px;
@@ -272,6 +342,21 @@ img {
   align-items: center;
   min-height: 60vh;
 }
+/* Entrada suave del menú cuando termina el preloader */
+.aparece .top-bar, .aparece #menu, .aparece .colophon {
+  animation: aparecer .8s ease-out both;
+}
+@keyframes aparecer { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .aparece .top-bar, .aparece #menu, .aparece .colophon { animation: none; }
+}
+/* Icono de cada categoría, sin círculo */
+.cargando-icono {
+  display: flex;
+  width: 64px;
+  height: 64px;
+}
+.cargando-icono img { width: 100%; height: 100%; filter: brightness(0); } /* siempre en negro */
 .cargando-aro {
   width: 40px;
   height: 40px;
