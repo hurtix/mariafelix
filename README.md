@@ -1,7 +1,7 @@
 # Menú María Félix
 
 Menú digital estático de María Félix (comida mexicana), publicado en `mariafelix.online`.
-HTML + CSS + JS plano, sin build ni npm. Librerías por CDN: Swiper 9 y Google Fonts.
+HTML + CSS + JS plano, sin build ni npm. Solo Google Fonts por CDN (sin librerías JS).
 
 ## Editar el menú
 

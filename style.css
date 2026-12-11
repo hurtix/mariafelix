@@ -5,8 +5,8 @@
   --blanco:#fff;
   --typo-1:'Fira Sans Condensed',Arial;
   --typo-2:Arial;
-  --color-1:#FB3B32;
-  --color-2:#FBEDD4;
+  --color-1:#137F4F; /* verde de la marca (antes rojo #FB3B32) */
+  --color-2:#F5EBD6; /* crema cálido (antes #FBEDD4; la referencia medía #EDEBD3, que se veía verdoso) */
 }
 
 body {
@@ -88,57 +88,113 @@ img {
 #logo img {
   filter: grayscale(10) contrast(10);
 }
-.swiper {
-  width: 100%;
-  height: 100%;
+/* Carrusel de categorías: scroll horizontal nativo con snap */
+.carrusel {
+  position: relative;
 }
-
-.swiper-slide {
+.carrusel-pista {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden; /* con overflow-x:auto el eje vertical sería también "auto" y la pista se podría deslizar hacia arriba/abajo */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.slide-categoria {
+  flex: 0 0 70px; /* ancho fijo = distancia pareja entre iconos; debe caber la palabra más larga (CHIMICHANGAS) */
+  scroll-snap-align: start;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start; /* iconos alineados arriba aunque el texto ocupe 1 o 2 líneas */
   text-align: center;
   line-height: 1em;
-  border: 1px solid black;
-  border-radius: .5em;
-  padding: 1.5em .25em .75em .25em;
-  background-color: var(--color-1);
-  font-size: .75rem;
+  padding: 0;
+  font-size: .7rem; /* si se baja el ancho del slide, bajar también esto para que quepa CHIMICHANGAS */
   font-weight: bold;
   text-transform: uppercase;
 }
-.swiper-button-next {
-  right: 3px !important;
+.slide-categoria a {
+  color: black;
+  transition: color .2s;
 }
-.swiper-button-prev {
-  left: 3px !important;
-}
-.swiper-slide img {
+.slide-icono {
   display: block;
-  margin: 0 auto;
-  width: 35px;
-  padding-bottom: .5em;
-  filter: none;  
-}
-.swiper-button-next, .swiper-button-prev {
-  color: black !important;
-  background: var(--color-2);
-  border-radius: 50%;
-  padding: 0 1.3em !important;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px; /* mismo alto y ancho + border-radius 50% = círculo perfecto */
+  margin: 0 auto .5em;
+  padding: 9px;
   border: 1px solid black;
+  border-radius: 50%;
+  transition: background-color .2s, border-color .2s;
 }
-.swiper-button-next::after, .swiper-button-prev::after {
-  font-size: 1rem !important;
+.slide-icono img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  transition: filter .2s;
 }
+/* Categoría que se está viendo: círculo verde lleno e icono blanco */
+.slide-categoria.activo a {
+  color: var(--color-1);
+}
+.slide-categoria.activo .slide-icono {
+  background-color: var(--color-1);
+  border-color: var(--color-1);
+}
+.slide-categoria.activo .slide-icono img {
+  filter: brightness(0) invert(1); /* icono negro -> blanco */
+}
+.carrusel-btn {
+  display: none; /* TEMPORAL: flechas ocultas para probar; borrar esta línea para mostrarlas */
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  border: 1px solid black;
+  border-radius: 50%;
+  background: var(--color-2);
+  cursor: pointer;
+}
+.carrusel-btn[hidden] { display: none; }
+.carrusel-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid black;
+  border-width: 2px 2px 0 0;
+}
+.carrusel-prev { left: 3px; }
+.carrusel-prev::after { transform: translate(-30%, -50%) rotate(-135deg); }
+.carrusel-next { right: 3px; }
+.carrusel-next::after { transform: translate(-70%, -50%) rotate(45deg); }
 
 /* Estructura (antes con utilidades de Bootstrap) */
 .contenedor, .seccion {
   width: 100%;
   padding: 0 .75rem;
 }
+/* Barra de categorías: relleno cómodo en su sitio y pequeño cuando queda pegada arriba (clase .pegado, ver menu-script.js) */
 .top-bar.contenedor {
-  padding-top: .25rem;
-  padding-bottom: .25rem;
+  padding: 1rem 0;
+  transition: padding .2s, margin-bottom .2s;
+}
+.top-bar.contenedor.pegado {
+  padding: .25rem 0;
+  margin-bottom: 1.5rem; /* compensa el relleno perdido (2 × .75rem) para que el contenido no salte */
+}
+/* Centinela justo encima de la barra: cuando sale por arriba, la barra está pegada */
+#centinela {
+  height: 1px;
+  margin-bottom: -1px;
 }
 #logo img, .seccion-imagen img {
   display: block;
@@ -181,6 +237,24 @@ img {
   align-items: center;
   justify-content: center;
 }
+.credito-enlace {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  color: black; /* el logo usa currentColor; los enlaces del sitio son crema */
+}
+@media (min-width: 1024px) {
+  .credito-enlace { margin-top: 0; }
+}
+.credito-logo {
+  height: 1.75rem;
+}
+.credito-texto {
+  width: 50px;
+  font-size: 10px;
+  line-height: 1;
+}
 
 .error-menu {
   padding: 3rem 1rem;
@@ -188,4 +262,33 @@ img {
   font-size: 1.25rem;
   font-weight: bold;
   color: var(--color-1);
+}
+
+/* Preloader mientras se cargan los datos */
+.top-bar[hidden], .colophon[hidden] { display: none; }
+.cargando {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+.cargando-aro {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-1);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: girar .8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cargando-aro { animation-duration: 2.4s; }
+}
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

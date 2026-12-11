@@ -34,10 +34,13 @@ const crearIcono = (src, ancho) => {
 
 // Slide del carrusel: enlace a la sección con su icono y nombre
 const crearSlide = (id, icono, nombre) => {
-    const slide = el('div', 'swiper-slide');
+    const slide = el('div', 'slide-categoria');
     const enlace = el('a');
     enlace.href = `#${id}`;
-    enlace.append(crearIcono(icono, 50), ` ${nombre} `);
+    // El círculo (fondo y borde) es el span; el filtro del estado activo solo afecta a la imagen
+    const circulo = el('span', 'slide-icono');
+    circulo.append(crearIcono(icono, 50));
+    enlace.append(circulo, ` ${nombre} `);
     slide.append(enlace);
     return slide;
 };
@@ -87,27 +90,101 @@ const crearMenuDelDia = (menuDelDia) => {
     return seccion;
 };
 
-// Swiper se inicializa después de renderizar los slides
+// Botones del carrusel: desplazan la pista y se ocultan en los extremos (o si todo cabe)
 const iniciarCarrusel = () => {
-    new Swiper('.mySwiper', {
-        freeMode: true,
-        loop: true,
-        slidesPerView: 5,
-        spaceBetween: 5,
-        autoplay: {
-            delay: 3500,
-            disableOnInteraction: false,
-        },
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-    });
+    const pista = document.getElementById('carrusel');
+    const anterior = document.querySelector('.carrusel-prev');
+    const siguiente = document.querySelector('.carrusel-next');
+    const actualizar = () => {
+        const maximo = pista.scrollWidth - pista.clientWidth;
+        anterior.hidden = pista.scrollLeft <= 1;
+        siguiente.hidden = pista.scrollLeft >= maximo - 1;
+    };
+    const desplazar = (sentido) => pista.scrollBy({ left: sentido * pista.clientWidth * 0.8, behavior: 'smooth' });
+    anterior.addEventListener('click', () => desplazar(-1));
+    siguiente.addEventListener('click', () => desplazar(1));
+    pista.addEventListener('scroll', actualizar, { passive: true });
+    window.addEventListener('resize', actualizar);
+    actualizar();
+};
+
+// Quita el preloader y muestra las partes que estaban ocultas mientras cargaban los datos
+const terminarCarga = () => {
+    const menu = document.getElementById('menu');
+    menu.replaceChildren();
+    menu.removeAttribute('aria-busy');
+    document.querySelector('.top-bar').hidden = false;
+    document.querySelector('.colophon').hidden = false;
+};
+
+// Resalta en el carrusel la categoría que se está viendo (scroll-spy)
+const LINEA_ACTIVA = 140; // px desde el borde superior: una sección está "activa" cuando su inicio ya pasó esta línea
+let fijarResaltado = () => {}; // la define iniciarResaltado; la usa el clic de los enlaces
+
+const iniciarResaltado = () => {
+    const pista = document.getElementById('carrusel');
+    const secciones = [...document.querySelectorAll('#menu .seccion')];
+    const slides = new Map(secciones.map((sec) => [
+        sec.id,
+        pista.querySelector(`a[href="#${sec.id}"]`)?.closest('.slide-categoria'),
+    ]));
+    let activa = null;
+    let bloqueado = false; // durante el scroll provocado por un clic no se recalcula, para no recorrer las categorías intermedias
+    let temporizador = null;
+
+    const marcar = (id) => {
+        if (id === activa) return;
+        slides.get(activa)?.classList.remove('activo');
+        slides.get(activa)?.querySelector('a').removeAttribute('aria-current');
+        activa = id;
+        const slide = slides.get(id);
+        if (!slide) return;
+        slide.classList.add('activo');
+        slide.querySelector('a').setAttribute('aria-current', 'true');
+        // Centrar el slide activo en la pista (solo horizontal; scrollIntoView movería también la página)
+        pista.scrollTo({ left: slide.offsetLeft - (pista.clientWidth - slide.offsetWidth) / 2, behavior: 'smooth' });
+    };
+
+    const calcular = () => {
+        if (bloqueado) return;
+        const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        let id = null;
+        if (alFinal) {
+            id = secciones.at(-1)?.id; // la última sección puede ser demasiado corta para alcanzar la línea
+        } else {
+            for (const sec of secciones) {
+                if (sec.getBoundingClientRect().top <= LINEA_ACTIVA) id = sec.id;
+            }
+        }
+        marcar(id);
+    };
+
+    fijarResaltado = (id) => {
+        marcar(id);
+        bloqueado = true;
+        const liberar = () => {
+            clearTimeout(temporizador);
+            window.removeEventListener('scrollend', liberar);
+            bloqueado = false;
+            calcular();
+        };
+        window.addEventListener('scrollend', liberar, { once: true });
+        temporizador = setTimeout(liberar, 1500); // respaldo para navegadores sin 'scrollend'
+    };
+
+    let pendiente = false;
+    window.addEventListener('scroll', () => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(() => { pendiente = false; calcular(); });
+    }, { passive: true });
+    calcular();
 };
 
 const renderizarMenu = (datos) => {
     const carrusel = document.getElementById('carrusel');
     const menu = document.getElementById('menu');
+    terminarCarga();
 
     // Agrupar productos por id de categoría
     const porCategoria = {};
@@ -138,13 +215,17 @@ const renderizarMenu = (datos) => {
 
     document.getElementById('horario').textContent = datos.horario;
     iniciarCarrusel();
+    iniciarResaltado();
 };
 
 const mostrarError = () => {
-    document.querySelector('.top-bar').hidden = true;
     const aviso = el('p', 'error-menu', 'No se pudo cargar el menú. Intenta de nuevo en unos minutos.');
     aviso.setAttribute('role', 'alert');
-    document.getElementById('menu').replaceChildren(aviso);
+    const menu = document.getElementById('menu');
+    document.querySelector('.top-bar').hidden = true;
+    document.querySelector('.colophon').hidden = true;
+    menu.removeAttribute('aria-busy');
+    menu.replaceChildren(aviso);
 };
 
 // ---- Lectura de la hoja de cálculo ----
@@ -269,10 +350,23 @@ document.addEventListener('click', (e) => {
     const destino = document.getElementById(decodeURIComponent(enlace.hash.slice(1)));
     if (!destino) return;
     e.preventDefault();
+    fijarResaltado(destino.id);
     window.scrollTo({
         top: destino.getBoundingClientRect().top + window.scrollY - 100,
         behavior: 'smooth',
     });
 });
 
-document.addEventListener('DOMContentLoaded', cargarMenu);
+// Marca la barra de categorías con .pegado cuando queda fija arriba (para reducir su relleno)
+const iniciarBarraPegada = () => {
+    if (!('IntersectionObserver' in window)) return;
+    const barra = document.querySelector('.top-bar');
+    new IntersectionObserver(([entrada]) => {
+        barra.classList.toggle('pegado', !entrada.isIntersecting && entrada.boundingClientRect.top < 0);
+    }).observe(document.getElementById('centinela'));
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    iniciarBarraPegada();
+    cargarMenu();
+});

@@ -6,8 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
 </head>
 
 <body>
@@ -18,24 +16,39 @@
   </div>
 
   <!-- Barra de navegación: los slides se generan desde menu.json -->
-  <div class="top-bar contenedor">
-    <div class="swiper mySwiper">
-      <div class="swiper-wrapper" id="carrusel"></div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
+  <div id="centinela"></div>
+  <div class="top-bar contenedor" hidden>
+    <div class="carrusel">
+      <div class="carrusel-pista" id="carrusel"></div>
+      <button type="button" class="carrusel-btn carrusel-prev" aria-label="Anterior" hidden></button>
+      <button type="button" class="carrusel-btn carrusel-next" aria-label="Siguiente" hidden></button>
     </div>
   </div>
 
   <!-- Secciones del menú: se generan desde menu.json -->
-  <main id="menu"></main>
+  <main id="menu" aria-busy="true">
+    <div class="cargando" role="status">
+      <span class="cargando-aro"></span>
+      <span class="solo-lectores">Cargando el menú</span>
+    </div>
+  </main>
 
-  <div class="colophon">
+  <div class="colophon" hidden>
     <h4>Horario de atención</h4>
     <p id="horario"></p>
   </div>
 
   <div class="credito">
-    <iframe src="https://gorilabs.com/brand_dark.html" scrolling="no" name="qa" id="qa" width="75" height="32" frameborder="0" align="middle"></iframe>
+    <a class="credito-enlace" href="https://gorilabs.com?ref=mariafelix" target="_blank" rel="noopener">
+      <svg class="credito-logo" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120.1 157.5" role="img" aria-label="GORILABS">
+        <path d="M99.7 66.3V31.2c0-2-1.6-3.6-3.6-3.6H75.2l-26-16.4 2.6 6.3-8.7-.9 2.6 2.8-12.3 8.2H12.7c-2 0-3.6 1.6-3.6 3.6v35H0v17.3q.1 1 1.1 1.1h4.6l-1.6 9.7L9 91.9v39.9c0 2 1.6 3.6 3.6 3.6h18.5l18.7 6.3s-8.6 13.7-9.6 15.7l37.8-22h18c2 0 3.6-1.6 3.6-3.6v-40l5.1 2.5-1.6-9.7h4.6q1-.1 1.1-1.1V66.2h-9.3ZM88.9 76.6l-14.9 8 9 21.9-8.3 15H34.3l-8.3-15 9-21.9-14.9-8V55.5s33.5 9.1 34.5 9.1 34.5-9.1 34.5-9.1v21.1Z" fill-rule="evenodd"></path>
+        <path d="M53.1 87.7q.6.6 1.4.6t1.4-.6l7.5-5.1c.9-.6 1.1-1.9.5-2.8a2 2 0 0 0-2.8-.5l-6.7 4.6-6.7-4.6c-.9-.6-2.2-.4-2.8.5s-.4 2.2.5 2.8l7.5 5.1Z"></path>
+        <path d="M74.7 67.8h-1.6v.2c0 2-1.6 3.5-3.6 3.5s-3.6-1.6-3.6-3.5v-.2H42.7v.2c0 2-1.6 3.5-3.5 3.5s-3.5-1.6-3.5-3.5v-.2h-1.6c-2.3 0-4.1 1.8-4.1 4.1s.1 1.1.4 1.7l9.3 9.6c.4-5.2 6.8-9.4 14.8-9.4s14.1 4 14.7 9l9.3-9.2q.3-.8.3-1.7a4 4 0 0 0-4.1-4.1"></path>
+        
+        
+      </svg>
+      <span class="credito-texto">Hecho en Popayán</span>
+    </a>
   </div>
 </div>
 
