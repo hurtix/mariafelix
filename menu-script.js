@@ -377,18 +377,24 @@ const aplicarHoja = async (datos) => {
 const PASO_PRELOADER = 80; // ms por icono
 const iniciarPreloader = (iconos) => {
     const contenedor = document.querySelector('.cargando');
-    const aro = contenedor && contenedor.querySelector('.cargando-aro');
     const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!aro || !iconos.length || sinMovimiento) return Promise.resolve();
+    if (!contenedor || !iconos.length || sinMovimiento) return Promise.resolve();
 
-    iconos.forEach((src) => { new Image().src = src; }); // precarga: evita parpadeos al cambiar
     const img = crearIcono(iconos[0], 50);
     const circulo = el('span', 'cargando-icono');
     circulo.append(img);
-    aro.replaceWith(circulo);
 
-    return new Promise((resolver) => {
+    // Primero se descargan todos (con tope de 3 s): si no, en red lenta cada cambio espera su imagen y se saltan iconos
+    const descargas = iconos.map((src) => new Promise((resolver) => {
+        const prueba = new Image();
+        prueba.onload = prueba.onerror = resolver;
+        prueba.src = src;
+    }));
+    const listos = Promise.race([Promise.all(descargas), new Promise((resolver) => setTimeout(resolver, 3000))]);
+
+    return listos.then(() => new Promise((resolver) => {
         let i = 0;
+        contenedor.prepend(circulo); // el icono aparece cuando están todos descargados
         const reloj = setInterval(() => {
             i += 1;
             if (i >= iconos.length) {
@@ -398,7 +404,7 @@ const iniciarPreloader = (iconos) => {
             }
             img.src = iconos[i];
         }, PASO_PRELOADER);
-    });
+    }));
 };
 
 const cargarMenu = async () => {
