@@ -1,10 +1,12 @@
+/* Base mínima (reemplaza el reboot de Bootstrap) */
+*, ::before, ::after { box-sizing: border-box; }
+
 :root {
   --blanco:#fff;
   --typo-1:'Fira Sans Condensed',Arial;
   --typo-2:Arial;
   --color-1:#FB3B32;
   --color-2:#FBEDD4;
-  --bs-border-color:#FB3B32; !important;
 }
 
 body {
@@ -14,6 +16,9 @@ body {
   margin: 0 auto;
   color: black;
   position: relative;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 a {text-decoration: none;color:var(--color-2);}
 h1,h2,h3,h4,h5,h6 {color:var(--color-1);font-weight:bold;}
@@ -25,13 +30,14 @@ h1,h2,h3,h4,h5,h6 {color:var(--color-1);font-weight:bold;}
   font-size: .85rem;
   font-weight: normal;
 }
-.item-producto .d-grid {
+.item-fila {
+  display: grid;
   grid-template-columns: 75% 25%;
   align-items: center;
 }
 .item-producto {
   padding: 1em 0;
-  border-bottom: 1px solid var(--bs-border-color);
+  border-bottom: 1px solid var(--color-1);
   line-height: 1.2em;
   user-select:none;
 }
@@ -47,7 +53,21 @@ h1,h2,h3,h4,h5,h6 {color:var(--color-1);font-weight:bold;}
   content: '$';
   padding-right: .2em;
 }
-h1 {line-height: 1em;}
+h1 {
+  line-height: 1em;
+  font-size: calc(1.375rem + 1.5vw);
+  margin: 3rem 0;
+  text-align: center;
+}
+h4 {
+  font-size: calc(1.275rem + .3vw);
+  line-height: 1.2;
+  margin: 0 0 .5rem;
+}
+@media (min-width: 1200px) {
+  h1 { font-size: 2.5rem; }
+  h4 { font-size: 1.5rem; }
+}
 h1.deco {
   position: relative;
   background-color: var(--color-1);
@@ -68,29 +88,6 @@ img {
 #logo img {
   filter: grayscale(10) contrast(10);
 }
-/* .bottom-bar {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background-color: var(--color-1);
-  padding: 0;
-  max-width: 414px;
-  text-align: center;
-}
-.bottom-bar .d-grid a:not(:last-child) {
-  border-right: 1px solid black;
-}
-.bottom-bar .d-grid a i {
-  padding-top: 1em;
-  line-height: 1em;
-  display: block;
-}
-.bottom-bar .d-grid a span {
-  padding-bottom: 1em;
-  line-height: 1em;
-  display: block;
-} */
-
 .swiper {
   width: 100%;
   height: 100%;
@@ -132,4 +129,63 @@ img {
 }
 .swiper-button-next::after, .swiper-button-prev::after {
   font-size: 1rem !important;
+}
+
+/* Estructura (antes con utilidades de Bootstrap) */
+.contenedor, .seccion {
+  width: 100%;
+  padding: 0 .75rem;
+}
+.top-bar.contenedor {
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+}
+#logo img, .seccion-imagen img {
+  display: block;
+  margin: 0 auto;
+}
+.seccion-imagen img { margin-top: 3rem; }
+.seccion-imagen h1 { margin-top: 0; }
+
+/* Menú del día */
+.menu-del-dia { padding: 0 .5rem; text-align: center; }
+.menu-del-dia-caja {
+  border: 1px solid var(--color-1);
+  padding: 1rem 0;
+}
+.menu-del-dia ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+.menu-del-dia-precio {
+  display: block;
+  padding: 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.menu-del-dia-nota {
+  display: block;
+  font-size: .875em;
+}
+
+.colophon {
+  padding: 3rem 0;
+  text-align: center;
+}
+.colophon p { margin: 0 0 1rem; }
+.credito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-menu {
+  padding: 3rem 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-1);
 }

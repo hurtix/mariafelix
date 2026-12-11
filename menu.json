@@ -1,0 +1,470 @@
+{
+  "categorias": [
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "titulo": "ENTRADAS",
+      "icono": "img/icono/icono-12.svg"
+    },
+    {
+      "id": "sopas",
+      "nombre": "Sopas",
+      "titulo": "SOPAS",
+      "icono": "img/icono/icono-23.svg"
+    },
+    {
+      "id": "pa-taquiar",
+      "nombre": "Pa' taquiar",
+      "titulo": "PA' TAQUIAR!",
+      "icono": "img/icono/icono-27.svg"
+    },
+    {
+      "id": "chimichangas",
+      "nombre": "Chimichangas",
+      "titulo": "CHIMICHANGAS",
+      "icono": "img/icono/icono-16.svg"
+    },
+    {
+      "id": "para-compartir",
+      "nombre": "Para compartir",
+      "titulo": "PARA COMPARTIR EN GRANDE!",
+      "icono": "img/icono/icono-32.svg"
+    },
+    {
+      "id": "tampiquenhas-burritos",
+      "nombre": "Tampiqueñas y burritos",
+      "titulo": "TAMPIQUEÑAS Y BURRITOS",
+      "icono": "img/icono/icono-25.svg"
+    },
+    {
+      "id": "quesadillas",
+      "nombre": "Quesadillas",
+      "titulo": "QUESADILLAS",
+      "icono": "img/icono/icono-34.svg"
+    },
+    {
+      "id": "para-los-chavitos",
+      "nombre": "Para los chavitos",
+      "titulo": "PARA LOS CHAVITOS",
+      "icono": "img/icono/icono-15.svg",
+      "imagenTitulo": "img/elChavo.png"
+    },
+    {
+      "id": "postres",
+      "nombre": "Postres",
+      "titulo": "POSTRES",
+      "icono": "img/icono/icono-9.svg"
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "titulo": "BEBIDAS",
+      "icono": "img/icono/icono-3.svg"
+    }
+  ],
+  "productos": [
+    {
+      "categoria": "entradas",
+      "producto": "JALAPEÑOS (2 und)",
+      "descripcion": "Rellenos de queso y chorizo maduro y queso con guacamole",
+      "precio": 22000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "ESQUITES",
+      "descripcion": "",
+      "precio": 23000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "TOTOPOS GRATINADOS",
+      "descripcion": "Con queso y bañados en salsa de jitomate. Acompañado de sus salsas",
+      "precio": 23000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "TOTOPOS SECOS",
+      "descripcion": "Totopos secos con sus respectivas salsas",
+      "precio": 22000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "QUESADILLAS",
+      "descripcion": "Tortilla de harina con queso cheddar mozarella y salsa de la casa",
+      "precio": 21000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "TINGAS!",
+      "descripcion": "Tortillas de maíz pollo jitomate chipotle jalapeño queso",
+      "precio": 24000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "PA' LOS CUATES TEPOROCHO!",
+      "descripcion": "Cerdo pollo chicharrón pimentón cebolla y queso gratinado pico 'e gallo y fríjol",
+      "precio": 34000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "ENFRIJOLADAS A LA MEXICANA",
+      "descripcion": "En tortilla de maíz de cerdo pollo res crema de frijol queso maíz salsa roja y verde con guacamole",
+      "precio": 30000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "ENCHILADAS",
+      "descripcion": "3 tacos de tortilla de maíz bañadas en salsa de jitomate o bañadas en frijol refrito",
+      "precio": 31000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "BOTANA MEXICANA",
+      "descripcion": "6 tacos en tortilla de maíz van sobre una cama de frijol refrito y guacamole acompañado de 8 triángulos de quesadilla",
+      "precio": 34000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "CHISTORRAS!",
+      "descripcion": "Queso fundido con chorizo y paprika con salsa brava totopos tortillas frijol guacamole y pico e'gallo",
+      "precio": 30000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "FRIJOLES CON CARNE!",
+      "descripcion": "Carne frijol tomate chile queso y totopos",
+      "precio": 30000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "CHILACOS O CHILAQUILES",
+      "descripcion": "Totopos queso pollo carne maíz cebolla huevo frito guacamole pico e'gallo",
+      "precio": 32000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "FAJITAS A LA MEXICANA!",
+      "descripcion": "Tiras de lomo de res ,pollo ,salteadas conpimentón cebolla limón tequila ,acompañado de frijol refrito  tortillas guacamole pico e'gallo y totopos",
+      "precio": 37000
+    },
+    {
+      "categoria": "entradas",
+      "producto": "FLAUTAS",
+      "descripcion": "2 flautas en tortilla de harina, 1 rellena de pollo y la otra de carne o si la quieres  solo de pollo . De solo carne tiene un costo adicional !",
+      "precio": 33000
+    },
+    {
+      "categoria": "sopas",
+      "producto": "SOPA AZTECA",
+      "descripcion": "Reducción de jitomate con epazote y pollo acompañada de pelos de tortilla aguacate crema y queso",
+      "precio": 23000
+    },
+    {
+      "categoria": "sopas",
+      "producto": "SOPA RANCHERA",
+      "descripcion": "Tomates asados con tabasco jitomate chile pollo pelos de tortilla aguacate",
+      "precio": 23000
+    },
+    {
+      "categoria": "sopas",
+      "producto": "SOPA DE FRIJOL REFRITO RANCHERO",
+      "descripcion": "Deliciosas carnitas de cerdo frijol refrito entero tomate cebolla chorizo y el toque secreto de la casa",
+      "precio": 23000
+    },
+    {
+      "categoria": "sopas",
+      "producto": "POZOLE",
+      "descripcion": "Apetitosa sopa mexicana cargada de intenso sabor a pollo cerdo lechuga... ¡para pasar cualquier guayabo!",
+      "precio": 23000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS AL PASTOR PARA ARMAR!",
+      "descripcion": "4 und. de tortilla de maíz con carnitas de cerdo en salsa chipotle piña cebolla cilantro guacamole pico e'gallo limón",
+      "precio": 37000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS DORADOS",
+      "descripcion": "6 mini tacos en tortilla de maíz rellenos de carne y pollo con lechuga guacamole maíz queso pico e'gallo y totopos",
+      "precio": 29000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS DE SALMON",
+      "descripcion": "3 und. de tacos en tortilla de maíz co queso aguacate salmón en fajitas limón acompañado de pico e'gallo de piña y totopos",
+      "precio": 45000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS DE CHILE CON CARNE",
+      "descripcion": "3 und. de tacos con carne y frijol lechuga queso pico e'gallo guacamole",
+      "precio": 30000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS DE CAMARÓN",
+      "descripcion": "3 und. de tortilla con camarón en salsa de chile ancho cebolla limón guacamole y pico e'gallo",
+      "precio": 45000
+    },
+    {
+      "categoria": "pa-taquiar",
+      "producto": "TACOS CHICHARRÓN",
+      "descripcion": "",
+      "precio": 30000
+    },
+    {
+      "categoria": "chimichangas",
+      "producto": "CHIMICHANGAS x 2",
+      "descripcion": "En tortilla de harina rellena de pollo la otra rellena de carne con queso por dentro y crema de frijol refrito! Acompañadas de guacamole totopos y pico e gallo!",
+      "precio": 34000
+    },
+    {
+      "categoria": "chimichangas",
+      "producto": "CHIMICHANGAS MONTEREY",
+      "descripcion": "En tortilla de harina con tocineta y maduro con 2 salsas lechuga",
+      "precio": 24000
+    },
+    {
+      "categoria": "chimichangas",
+      "producto": "CHIMICHANGAS AL PASTOR",
+      "descripcion": "En tortilla de harina con carnitas de cerdo piña y salsa chipotle limón con 2 salsas al gusto",
+      "precio": 24000
+    },
+    {
+      "categoria": "para-compartir",
+      "producto": "POPURRI MEXICANO",
+      "descripcion": "2 tacos de pollo 2 quesadillas de champoñón frijol con carne 2 tacos al pastor arroz mexicano totopos gratinados guacamole pico e'gallo sour cream",
+      "precio": 80000
+    },
+    {
+      "categoria": "para-compartir",
+      "producto": "PARA EL BOTIJA Y LA CHIMOLTRUFIA... AH Y EL CHOMPIRAS",
+      "descripcion": "1 botana mexicana 3 chilaquiles mini Félix 1 fajita mixta o puntas a la mexicana con 3 tortillas mexicanas y postre de la casa !",
+      "precio": 125000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BISTECK RANCHERO",
+      "descripcion": "Inigualable lomo a la plancha sellado con especias acompañado de una salsa a base de tomates ahumados cebolla chile se acompaña con frijol refrito guacamole y pico e'gallo (opcional tortillas o arroz)",
+      "precio": 48000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "TAMPIQUEÑA MARÍA BONITA",
+      "descripcion": "Corte de lomo viche ( fino) de 250 gr a la parrilla .acompañada de una quesadilla , y por aparte lleva el arroz un taco en tortilla de maíz y sus respectivas salsas ",
+      "precio": 48000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "TAMPIQUEÑA LA TEQUILANA",
+      "descripcion": "Se le conoce tampiqueña por su corte , (lomo fino) asado y va flameado con tequila.  Lleva papas a la francesa y crema de frijol refrito !!",
+      "precio": 50000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "LOMO SAGRADO",
+      "descripcion": "Espectacular lomo de res fino relleno de tocineta acompañado de unos deliciosos portobello en reducción de tequila con popotes papas en cascos y ensalada",
+      "precio": 50000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "LOMO EN SALSA DE TOMILLO",
+      "descripcion": "Exquisito lomo fino de 250gm bañado en una deliciosa salsa de postobello acompañada de salsa del chef papas bravas con paprika chorizo y vinagre balsámico",
+      "precio": 50000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "CARNE MARÍA FÉLIX",
+      "descripcion": "Encantador lomo procesado con espinaca y champiñones acompañado de patatas con queso y crema chipotle y ensalada de la casa",
+      "precio": 50000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BURRO MEXICANO",
+      "descripcion": "1 tortilla de harina rellena de lomo de res pollo pimentón y cebolla en salsa de jitomate y queso. Sus acompañamientos guacamoles y pico e'gallo y lechuga",
+      "precio": 38000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BURRITO DE CAMARÓN",
+      "descripcion": "Tortilla de harina rellena de camarón con salsa veracruz aceitunas queso acompañada de totopos y salsas",
+      "precio": 45000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BURRITO CHIHUAHUA",
+      "descripcion": "Tortilla de harina rellena de frijol carne cebolla tomate chicharrón maduro arroz huevo frito aguacate acompañada de pico e'gallo",
+      "precio": 33000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BURRO JALISCO",
+      "descripcion": "Tortilla de harina rellena de pollo jitomate aceitunas maíz guacamole pico e'gallo y totopos",
+      "precio": 31000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "BURRO TOLUCA VEGETALES",
+      "descripcion": "",
+      "precio": 28000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "LUPITA NO TE RAJES",
+      "descripcion": "Crocante tortilla de harina acompañada de pechuga asada tomate maíz aguacate lechuga y vinagreta del chef",
+      "precio": 33000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "POLLO EN SALSA DE UVAS Y ACEITUNAS",
+      "descripcion": "Deliciosa pechuga rellena de jamón tocineta queso su salsa es una reducción de uvas ciruelas aceitunas y vino. Su acompañamiento arroz cremoso",
+      "precio": 40000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "POLLO EMBRUJADO",
+      "descripcion": "Pechuga de pollo a la grilla en una exquisita salsa en mole poblano acompañado de tortillas totopos gratinados y salsas de la casa",
+      "precio": 50000
+    },
+    {
+      "categoria": "tampiquenhas-burritos",
+      "producto": "SALMÓN EN SALSA YUCATÁN",
+      "descripcion": "Salmón marcado en salsa de camarón con tomates vino rajitas de ají dulce risoto primavera y ensalada de la casa",
+      "precio": 48000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA BÁRBARA",
+      "descripcion": "Rica tortilla blanda que cuando se calienta queda tostadita Umm... rellena de mucho queso pollo carne pimentón cebolla champiñon maíz jamón tocineta y frijol acompañada de salsas y totopos",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA GUADALUPE",
+      "descripcion": "Tortilla de harina rellena de pollo maíz orágano jamón y mucho queso. Acompañada de guacamole pico e'gallo y totopos",
+      "precio": 25000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA LUPE",
+      "descripcion": "Tortilla de harina rellena de queso lamón tomate y albahaca",
+      "precio": 25000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA PUEBLA",
+      "descripcion": "Tortilla de harina rellena de tocineta ciruela jamón pollo queso acompañada de guacamole pico e'gallo y totopos",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA QUERETARO",
+      "descripcion": "Tortilla de harina rellena de chorizos frijol tocineta tabasco queso y maíz",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA TOLUCA",
+      "descripcion": "",
+      "precio": 25000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA MORELOS",
+      "descripcion": "Tortilla de harina rellena de pollo piña jamón y queso",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA AZTECA",
+      "descripcion": "Tortilla de harina rellena de tocineta jamón fresa y queso",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA ACAPULCO",
+      "descripcion": "Tortilla de harina rellena de pollo en salsa de champiñones con tocineta y queso",
+      "precio": 27000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA YUCATÁN",
+      "descripcion": "Tortilla de harina rellena de pollo tomate tocineta maíz queso y champiñones",
+      "precio": 25000
+    },
+    {
+      "categoria": "quesadillas",
+      "producto": "QUESADILLA TIJUANA",
+      "descripcion": "Tortilla de harina rellena de jamón champiñon tocineta maíz chorizo y pimentones ahumados acompañada de salsas de la casa",
+      "precio": 25000
+    },
+    {
+      "categoria": "para-los-chavitos",
+      "producto": "ÑOÑO",
+      "descripcion": "Tampiqueñita con quesadilla papas y salsas",
+      "precio": 25000
+    },
+    {
+      "categoria": "para-los-chavitos",
+      "producto": "TORTAS DEL CHAVO!!",
+      "descripcion": "Pan lechuga tomate queso jamón y salsas acompañada de totopos y queso cheddar",
+      "precio": 23000
+    },
+    {
+      "categoria": "postres",
+      "producto": "CAJETA",
+      "descripcion": "Tortilla de harina rellena de queso arequipe o fresa",
+      "precio": 12000
+    },
+    {
+      "categoria": "postres",
+      "producto": "CREPA MARÍA BONITA",
+      "descripcion": "La más deliciosa crepa con lonjas de banano y queso arequipe y helado de vainilla flameado en tequila ¡espectacular!",
+      "precio": 25000
+    },
+    {
+      "categoria": "postres",
+      "producto": "CHIMICHANGA AREQUIPE",
+      "descripcion": "",
+      "precio": 18000
+    },
+    {
+      "categoria": "bebidas",
+      "producto": "Aguas Mexicanas",
+      "descripcion": "",
+      "precio": 10000
+    },
+    {
+      "categoria": "bebidas",
+      "producto": "Limonada",
+      "descripcion": "",
+      "precio": 10000
+    },
+    {
+      "categoria": "bebidas",
+      "producto": "Jugos",
+      "descripcion": "",
+      "precio": 10000
+    },
+    {
+      "categoria": "bebidas",
+      "producto": "Gaseosas",
+      "descripcion": "",
+      "precio": 6000
+    }
+  ],
+  "menuDelDia": {
+    "icono": "img/icono/icono-45.svg",
+    "items": [
+      "ENTRADA",
+      "FUERTE",
+      "ACOMPAÑANTE",
+      "BEBIDA",
+      "POSTRE"
+    ],
+    "precio": null,
+    "notas": []
+  },
+  "horario": "De 11:30am a 3:00pm y de 6:00pm a 9:40pm"
+}

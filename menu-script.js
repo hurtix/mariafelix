@@ -1,486 +1,278 @@
-// Datos del menú
-const menuData = [
-    {
-        "Categoria": "Entradas",
-        "Producto": "JALAPEÑOS (2 und)",
-        "Descripcion": "Rellenos de queso y chorizo maduro y queso con guacamole",
-        "Precio": "$22,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "ESQUITES",
-        "Descripcion": "",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "TOTOPOS GRATINADOS",
-        "Descripcion": "Con queso y bañados en salsa de jitomate. Acompañado de sus salsas",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "TOTOPOS SECOS",
-        "Descripcion": "Totopos secos con sus respectivas salsas",
-        "Precio": "$22,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "QUESADILLAS",
-        "Descripcion": "Tortilla de harina con queso cheddar mozarella y salsa de la casa",
-        "Precio": "$21,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "TINGAS!",
-        "Descripcion": "Tortillas de maíz pollo jitomate chipotle jalapeño queso",
-        "Precio": "$24,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "PA' LOS CUATES TEPOROCHO!",
-        "Descripcion": "Cerdo pollo chicharrón pimentón cebolla y queso gratinado pico 'e gallo y fríjol",
-        "Precio": "$34,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "ENFRIJOLADAS A LA MEXICANA",
-        "Descripcion": "En tortilla de maíz de cerdo pollo res crema de frijol queso maíz salsa roja y verde con guacamole",
-        "Precio": "$30,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "ENCHILADAS",
-        "Descripcion": "3 tacos de tortilla de maíz bañadas en salsa de jitomate o bañadas en frijol refrito",
-        "Precio": "$31,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "BOTANA MEXICANA",
-        "Descripcion": "6 tacos en tortilla de maíz van sobre una cama de frijol refrito y guacamole acompañado de 8 triángulos de quesadilla",
-        "Precio": "$34,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "CHISTORRAS!",
-        "Descripcion": "Queso fundido con chorizo y paprika con salsa brava totopos tortillas frijol guacamole y pico e'gallo",
-        "Precio": "$30,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "FRIJOLES CON CARNE!",
-        "Descripcion": "Carne frijol tomate chile queso y totopos",
-        "Precio": "$30,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "CHILACOS O CHILAQUILES",
-        "Descripcion": "Totopos queso pollo carne maíz cebolla huevo frito guacamole pico e'gallo",
-        "Precio": "$32,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "FAJITAS A LA MEXICANA!",
-        "Descripcion": "Tiras de lomo de res ,pollo ,salteadas conpimentón cebolla limón tequila ,acompañado de frijol refrito  tortillas guacamole pico e'gallo y totopos",
-        "Precio": "$37,000"
-    },
-    {
-        "Categoria": "Entradas",
-        "Producto": "FLAUTAS",
-        "Descripcion": "2 flautas en tortilla de harina, 1 rellena de pollo y la otra de carne o si la quieres  solo de pollo . De solo carne tiene un costo adicional !",
-        "Precio": "$33,000"
-    },
-    {
-        "Categoria": "Sopas",
-        "Producto": "SOPA AZTECA",
-        "Descripcion": "Reducción de jitomate con epazote y pollo acompañada de pelos de tortilla aguacate crema y queso",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Sopas",
-        "Producto": "SOPA RANCHERA",
-        "Descripcion": "Tomates asados con tabasco jitomate chile pollo pelos de tortilla aguacate",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Sopas",
-        "Producto": "SOPA DE FRIJOL REFRITO RANCHERO",
-        "Descripcion": "Deliciosas carnitas de cerdo frijol refrito entero tomate cebolla chorizo y el toque secreto de la casa",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Sopas",
-        "Producto": "POZOLE",
-        "Descripcion": "Apetitosa sopa mexicana cargada de intenso sabor a pollo cerdo lechuga... ¡para pasar cualquier guayabo!",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS AL PASTOR PARA ARMAR!",
-        "Descripcion": "4 und. de tortilla de maíz con carnitas de cerdo en salsa chipotle piña cebolla cilantro guacamole pico e'gallo limón",
-        "Precio": "$37,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS DORADOS",
-        "Descripcion": "6 mini tacos en tortilla de maíz rellenos de carne y pollo con lechuga guacamole maíz queso pico e'gallo y totopos",
-        "Precio": "$29,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS DE SALMON",
-        "Descripcion": "3 und. de tacos en tortilla de maíz co queso aguacate salmón en fajitas limón acompañado de pico e'gallo de piña y totopos",
-        "Precio": "$45,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS DE CHILE CON CARNE",
-        "Descripcion": "3 und. de tacos con carne y frijol lechuga queso pico e'gallo guacamole",
-        "Precio": "$30,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS DE CAMARÓN",
-        "Descripcion": "3 und. de tortilla con camarón en salsa de chile ancho cebolla limón guacamole y pico e'gallo",
-        "Precio": "$45,000"
-    },
-    {
-        "Categoria": "Pa' Taquiar",
-        "Producto": "TACOS CHICHARRÓN",
-        "Descripcion": "",
-        "Precio": "$30,000"
-    },
-    {
-        "Categoria": "Chimichangas",
-        "Producto": "CHIMICHANGAS x 2",
-        "Descripcion": "En tortilla de harina rellena de pollo la otra rellena de carne con queso por dentro y crema de frijol refrito! Acompañadas de guacamole totopos y pico e gallo!",
-        "Precio": "$34,000"
-    },
-    {
-        "Categoria": "Chimichangas",
-        "Producto": "CHIMICHANGAS MONTEREY",
-        "Descripcion": "En tortilla de harina con tocineta y maduro con 2 salsas lechuga",
-        "Precio": "$24,000"
-    },
-    {
-        "Categoria": "Chimichangas",
-        "Producto": "CHIMICHANGAS AL PASTOR",
-        "Descripcion": "En tortilla de harina con carnitas de cerdo piña y salsa chipotle limón con 2 salsas al gusto",
-        "Precio": "$24,000"
-    },
-    {
-        "Categoria": "Para Compartir",
-        "Producto": "POPURRI MEXICANO",
-        "Descripcion": "2 tacos de pollo 2 quesadillas de champoñón frijol con carne 2 tacos al pastor arroz mexicano totopos gratinados guacamole pico e'gallo sour cream",
-        "Precio": "$80,000"
-    },
-    {
-        "Categoria": "Para Compartir",
-        "Producto": "PARA EL BOTIJA Y LA CHIMOLTRUFIA... AH Y EL CHOMPIRAS",
-        "Descripcion": "1 botana mexicana 3 chilaquiles mini Félix 1 fajita mixta o puntas a la mexicana con 3 tortillas mexicanas y postre de la casa !",
-        "Precio": "$125,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BISTECK RANCHERO",
-        "Descripcion": "Inigualable lomo a la plancha sellado con especias acompañado de una salsa a base de tomates ahumados cebolla chile se acompaña con frijol refrito guacamole y pico e'gallo (opcional tortillas o arroz)",
-        "Precio": "$48,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "TAMPIQUEÑA MARÍA BONITA",
-        "Descripcion": "Corte de lomo viche ( fino) de 250 gr a la parrilla .acompañada de una quesadilla , y por aparte lleva el arroz un taco en tortilla de maíz y sus respectivas salsas ",
-        "Precio": "$48,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "TAMPIQUEÑA LA TEQUILANA",
-        "Descripcion": "Se le conoce tampiqueña por su corte , (lomo fino) asado y va flameado con tequila.  Lleva papas a la francesa y crema de frijol refrito !!",
-        "Precio": "$50,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "LOMO SAGRADO",
-        "Descripcion": "Espectacular lomo de res fino relleno de tocineta acompañado de unos deliciosos portobello en reducción de tequila con popotes papas en cascos y ensalada",
-        "Precio": "$50,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "LOMO EN SALSA DE TOMILLO",
-        "Descripcion": "Exquisito lomo fino de 250gm bañado en una deliciosa salsa de postobello acompañada de salsa del chef papas bravas con paprika chorizo y vinagre balsámico",
-        "Precio": "$50,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "CARNE MARÍA FÉLIX",
-        "Descripcion": "Encantador lomo procesado con espinaca y champiñones acompañado de patatas con queso y crema chipotle y ensalada de la casa",
-        "Precio": "$50,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BURRO MEXICANO",
-        "Descripcion": "1 tortilla de harina rellena de lomo de res pollo pimentón y cebolla en salsa de jitomate y queso. Sus acompañamientos guacamoles y pico e'gallo y lechuga",
-        "Precio": "$38,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BURRITO DE CAMARÓN",
-        "Descripcion": "Tortilla de harina rellena de camarón con salsa veracruz aceitunas queso acompañada de totopos y salsas",
-        "Precio": "$45,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BURRITO CHIHUAHUA",
-        "Descripcion": "Tortilla de harina rellena de frijol carne cebolla tomate chicharrón maduro arroz huevo frito aguacate acompañada de pico e'gallo",
-        "Precio": "$33,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BURRO JALISCO",
-        "Descripcion": "Tortilla de harina rellena de pollo jitomate aceitunas maíz guacamole pico e'gallo y totopos",
-        "Precio": "$31,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "BURRO TOLUCA VEGETALES",
-        "Descripcion": "",
-        "Precio": "$28,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "LUPITA NO TE RAJES",
-        "Descripcion": "Crocante tortilla de harina acompañada de pechuga asada tomate maíz aguacate lechuga y vinagreta del chef",
-        "Precio": "$33,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "POLLO EN SALSA DE UVAS Y ACEITUNAS",
-        "Descripcion": "Deliciosa pechuga rellena de jamón tocineta queso su salsa es una reducción de uvas ciruelas aceitunas y vino. Su acompañamiento arroz cremoso",
-        "Precio": "$40,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "POLLO EMBRUJADO",
-        "Descripcion": "Pechuga de pollo a la grilla en una exquisita salsa en mole poblano acompañado de tortillas totopos gratinados y salsas de la casa",
-        "Precio": "$50,000"
-    },
-    {
-        "Categoria": "Tampiqueñas y Burritos",
-        "Producto": "SALMÓN EN SALSA YUCATÁN",
-        "Descripcion": "Salmón marcado en salsa de camarón con tomates vino rajitas de ají dulce risoto primavera y ensalada de la casa",
-        "Precio": "$48,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA BÁRBARA",
-        "Descripcion": "Rica tortilla blanda que cuando se calienta queda tostadita Umm... rellena de mucho queso pollo carne pimentón cebolla champiñon maíz jamón tocineta y frijol acompañada de salsas y totopos",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA GUADALUPE",
-        "Descripcion": "Tortilla de harina rellena de pollo maíz orágano jamón y mucho queso. Acompañada de guacamole pico e'gallo y totopos",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA LUPE",
-        "Descripcion": "Tortilla de harina rellena de queso lamón tomate y albahaca",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA PUEBLA",
-        "Descripcion": "Tortilla de harina rellena de tocineta ciruela jamón pollo queso acompañada de guacamole pico e'gallo y totopos",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA QUERETARO",
-        "Descripcion": "Tortilla de harina rellena de chorizos frijol tocineta tabasco queso y maíz",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA TOLUCA",
-        "Descripcion": "",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA MORELOS",
-        "Descripcion": "Tortilla de harina rellena de pollo piña jamón y queso",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA AZTECA",
-        "Descripcion": "Tortilla de harina rellena de tocineta jamón fresa y queso",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA ACAPULCO",
-        "Descripcion": "Tortilla de harina rellena de pollo en salsa de champiñones con tocineta y queso",
-        "Precio": "$27,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA YUCATÁN",
-        "Descripcion": "Tortilla de harina rellena de pollo tomate tocineta maíz queso y champiñones",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Quesadillas",
-        "Producto": "QUESADILLA TIJUANA",
-        "Descripcion": "Tortilla de harina rellena de jamón champiñon tocineta maíz chorizo y pimentones ahumados acompañada de salsas de la casa",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Para los Chavitos",
-        "Producto": "ÑOÑO",
-        "Descripcion": "Tampiqueñita con quesadilla papas y salsas",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Para los Chavitos",
-        "Producto": "TORTAS DEL CHAVO!!",
-        "Descripcion": "Pan lechuga tomate queso jamón y salsas acompañada de totopos y queso cheddar",
-        "Precio": "$23,000"
-    },
-    {
-        "Categoria": "Postres",
-        "Producto": "CAJETA",
-        "Descripcion": "Tortilla de harina rellena de queso arequipe o fresa",
-        "Precio": "$12,000"
-    },
-    {
-        "Categoria": "Postres",
-        "Producto": "CREPA MARÍA BONITA",
-        "Descripcion": "La más deliciosa crepa con lonjas de banano y queso arequipe y helado de vainilla flameado en tequila ¡espectacular!",
-        "Precio": "$25,000"
-    },
-    {
-        "Categoria": "Postres",
-        "Producto": "CHIMICHANGA AREQUIPE",
-        "Descripcion": "",
-        "Precio": "$18,000"
-    },
-    {
-        "Categoria": "Bebidas",
-        "Producto": "Aguas Mexicanas",
-        "Descripcion": "",
-        "Precio": "$10,000"
-    },
-    {
-        "Categoria": "Bebidas",
-        "Producto": "Limonada",
-        "Descripcion": "",
-        "Precio": "$10,000"
-    },
-    {
-        "Categoria": "Bebidas",
-        "Producto": "Jugos",
-        "Descripcion": "",
-        "Precio": "$10,000"
-    },
-    {
-        "Categoria": "Bebidas",
-        "Producto": "Gaseosas",
-        "Descripcion": "",
-        "Precio": "$6,000"
+// Construye el carrusel de categorías y las secciones del menú.
+// Fuentes de datos:
+//  - menu.json: categorías (con iconos) y respaldo completo de productos, menú del día y horario.
+//  - Google Sheets (publicado como CSV): productos, menú del día y horario. El cliente edita la hoja.
+// Si la hoja no responde o no trae productos válidos, se usa lo que haya en menu.json.
+
+const RUTA_MENU = 'menu.json';
+const HOJA_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZU5J12q532kBYt0R9TKzu3yb5ZPeRXDQ5OgtYmq5gniAU2aUTc4MNsbmPDWd3MaytDU6TyZ0HhfU9/pub';
+const HOJA = {
+    productos: `${HOJA_BASE}?gid=747895832&single=true&output=csv`, // pestaña "Productos"
+    config: `${HOJA_BASE}?gid=1601039260&single=true&output=csv`,    // pestaña "Config"
+};
+const TIEMPO_MAXIMO_HOJA = 4000; // ms; pasado ese tiempo se usa el respaldo
+
+// Crea un elemento con clase y texto opcionales (textContent evita inyectar HTML desde los datos)
+const el = (tag, clase, texto) => {
+    const nodo = document.createElement(tag);
+    if (clase) nodo.className = clase;
+    if (texto !== undefined) nodo.textContent = texto;
+    return nodo;
+};
+
+// 22000 -> "22.000"
+const formatearPrecio = (precio) => Number(precio).toLocaleString('es-CO');
+
+// Imagen decorativa (alt vacío: el texto del enlace ya describe el slide)
+const crearIcono = (src, ancho) => {
+    const img = el('img');
+    img.src = src;
+    img.alt = '';
+    img.width = ancho;
+    return img;
+};
+
+// Slide del carrusel: enlace a la sección con su icono y nombre
+const crearSlide = (id, icono, nombre) => {
+    const slide = el('div', 'swiper-slide');
+    const enlace = el('a');
+    enlace.href = `#${id}`;
+    enlace.append(crearIcono(icono, 50), ` ${nombre} `);
+    slide.append(enlace);
+    return slide;
+};
+
+// Producto: título + precio en una fila y la descripción debajo
+const crearProducto = (p) => {
+    const item = el('div', 'item-producto');
+    const fila = el('div', 'item-fila');
+    fila.append(el('span', 'item-titulo', p.producto), el('span', 'item-precio', formatearPrecio(p.precio)));
+    item.append(fila, el('span', 'descripcion', p.descripcion));
+    return item;
+};
+
+// Sección de una categoría con sus productos
+const crearSeccion = (categoria, productos) => {
+    const seccion = el('div', 'seccion');
+    seccion.id = categoria.id;
+    if (categoria.imagenTitulo) {
+        // Categoría con imagen en lugar del título decorado (p. ej. "Para los chavitos")
+        seccion.classList.add('seccion-imagen');
+        const img = el('img');
+        img.src = categoria.imagenTitulo;
+        img.alt = '';
+        img.width = 150;
+        seccion.append(img, el('h1', '', categoria.titulo));
+    } else {
+        seccion.append(el('h1', 'deco', categoria.titulo));
     }
-];
-
-// Función para formatear el precio
-const formatPrice = (price) => {
-    return price.replace(/[$.]/g, '').replace(/,/g, '.');
+    seccion.append(...productos.map(crearProducto));
+    return seccion;
 };
 
-// Función para crear un elemento de menú
-const createMenuItem = (item) => {
-    const menuItem = document.createElement('div');
-    menuItem.className = 'item-producto';
-    
-    const gridDiv = document.createElement('div');
-    gridDiv.className = 'd-grid';
-    
-    const titleSpan = document.createElement('span');
-    titleSpan.className = 'item-titulo';
-    titleSpan.textContent = item.Producto;
-    
-    const priceSpan = document.createElement('span');
-    priceSpan.className = 'item-precio';
-    priceSpan.textContent = formatPrice(item.Precio);
-    
-    const descSpan = document.createElement('span');
-    descSpan.className = 'descripcion';
-    descSpan.textContent = item.Descripcion;
-    
-    gridDiv.appendChild(titleSpan);
-    gridDiv.appendChild(priceSpan);
-    menuItem.appendChild(gridDiv);
-    menuItem.appendChild(descSpan);
-    
-    return menuItem;
+// Menú del día: lista de platos, precio opcional y notas opcionales
+const crearMenuDelDia = (menuDelDia) => {
+    const seccion = el('div', 'seccion menu-del-dia');
+    seccion.id = 'menu-del-dia';
+    seccion.append(el('h1', 'deco', 'MENÚ DEL DÍA'));
+    const caja = el('div', 'menu-del-dia-caja');
+    const lista = el('ul');
+    menuDelDia.items.forEach((texto) => lista.append(el('li', '', texto)));
+    caja.append(lista);
+    if (menuDelDia.precio !== null && menuDelDia.precio !== undefined) {
+        caja.append(el('span', 'menu-del-dia-precio', `$ ${formatearPrecio(menuDelDia.precio)}`));
+    }
+    (menuDelDia.notas || []).forEach((nota) => caja.append(el('span', 'menu-del-dia-nota', nota)));
+    seccion.append(caja);
+    return seccion;
 };
 
-// Función para llenar cada sección del menú
-const fillMenuSection = (items, categoryId) => {
-    const section = document.getElementById(categoryId);
-    if (!section) return;
-    
-    const container = section.querySelector('.col-md-12') || section;
-    
-    // Limpiar elementos existentes excepto el título
-    const title = container.querySelector('h1');
-    container.innerHTML = '';
-    if (title) container.appendChild(title);
-    
-    // Agregar los nuevos elementos
-    items.forEach(item => {
-        container.appendChild(createMenuItem(item));
+// Swiper se inicializa después de renderizar los slides
+const iniciarCarrusel = () => {
+    new Swiper('.mySwiper', {
+        freeMode: true,
+        loop: true,
+        slidesPerView: 5,
+        spaceBetween: 5,
+        autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
     });
 };
 
-// Función principal para cargar el menú
-const loadMenu = () => {
-    try {
-        // Mapear las categorías a los IDs de las secciones
-        const categoryMapping = {
-            'Entradas': 'entradas',
-            'Sopas': 'sopas',
-            'Pa\' Taquiar': 'pa-taquiar',
-            'Chimichangas': 'chimichangas',
-            'Para Compartir': 'para-compartir',
-            'Tampiqueñas y Burritos': 'tampiquenhas-burritos',
-            'Quesadillas': 'quesadillas',
-            'Para los Chavitos': 'para-los-chavitos',
-            'Postres': 'postres',
-            'Bebidas': 'bebidas'
-        };
-        
-        // Agrupar items por categoría
-        const groupedItems = menuData.reduce((acc, item) => {
-            if (!acc[item.Categoria]) {
-                acc[item.Categoria] = [];
-            }
-            acc[item.Categoria].push(item);
-            return acc;
-        }, {});
-        
-        // Llenar cada sección del menú
-        Object.entries(groupedItems).forEach(([category, items]) => {
-            const sectionId = categoryMapping[category];
-            if (sectionId) {
-                fillMenuSection(items, sectionId);
-            }
+const renderizarMenu = (datos) => {
+    const carrusel = document.getElementById('carrusel');
+    const menu = document.getElementById('menu');
+
+    // Agrupar productos por id de categoría
+    const porCategoria = {};
+    datos.productos.forEach((p) => {
+        (porCategoria[p.categoria] ||= []).push(p);
+    });
+
+    // Avisar por consola de productos cuya categoría no existe (no se muestran)
+    const ids = new Set(datos.categorias.map((c) => c.id));
+    Object.keys(porCategoria)
+        .filter((id) => !ids.has(id))
+        .forEach((id) => {
+            console.warn(`Categoría inexistente "${id}":`, porCategoria[id].map((p) => p.producto));
         });
-        
-    } catch (error) {
-        console.error('Error cargando el menú:', error);
+
+    // Las categorías sin productos no se muestran
+    datos.categorias.forEach((categoria) => {
+        const productos = porCategoria[categoria.id];
+        if (!productos) return;
+        carrusel.append(crearSlide(categoria.id, categoria.icono, categoria.nombre));
+        menu.append(crearSeccion(categoria, productos));
+    });
+
+    if (datos.menuDelDia && datos.menuDelDia.items.length) {
+        carrusel.append(crearSlide('menu-del-dia', datos.menuDelDia.icono, 'Menú del día'));
+        menu.append(crearMenuDelDia(datos.menuDelDia));
+    }
+
+    document.getElementById('horario').textContent = datos.horario;
+    iniciarCarrusel();
+};
+
+const mostrarError = () => {
+    document.querySelector('.top-bar').hidden = true;
+    const aviso = el('p', 'error-menu', 'No se pudo cargar el menú. Intenta de nuevo en unos minutos.');
+    aviso.setAttribute('role', 'alert');
+    document.getElementById('menu').replaceChildren(aviso);
+};
+
+// ---- Lectura de la hoja de cálculo ----
+
+// Parser CSV mínimo: soporta comillas, comas y saltos de línea dentro de campos, y "" como comilla escapada
+const parsearCSV = (texto) => {
+    const filas = [];
+    let fila = [];
+    let campo = '';
+    let entreComillas = false;
+    for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (entreComillas) {
+            if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+            else if (c === '"') entreComillas = false;
+            else campo += c;
+        } else if (c === '"') entreComillas = true;
+        else if (c === ',') { fila.push(campo); campo = ''; }
+        else if (c === '\n' || c === '\r') {
+            if (c === '\r' && texto[i + 1] === '\n') i++;
+            fila.push(campo); campo = '';
+            filas.push(fila); fila = [];
+        } else campo += c;
+    }
+    if (campo || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas.slice(1).filter((f) => f.some((x) => x.trim() !== '')); // sin encabezado ni filas vacías
+};
+
+// Compara sin importar mayúsculas, tildes ni espacios sobrantes
+const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+// "22000", "22.000" o "$22,000" -> 22000. Devuelve null si no hay un número válido
+const leerPrecio = (texto) => {
+    const digitos = String(texto ?? '').replace(/\D/g, '');
+    return digitos ? Number(digitos) : null;
+};
+
+const pedirCSV = async (url) => {
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), TIEMPO_MAXIMO_HOJA);
+    try {
+        const respuesta = await fetch(url, { signal: control.signal });
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+        return parsearCSV(await respuesta.text());
+    } finally {
+        clearTimeout(temporizador);
     }
 };
 
-// Cargar el menú cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', loadMenu);
+// Filas de "Productos" -> productos válidos. Las filas con problemas se omiten y se avisa por consola
+const productosDesdeHoja = (filas, categorias) => {
+    const idPorNombre = new Map(categorias.map((c) => [normalizar(c.nombre), c.id]));
+    const productos = [];
+    filas.forEach(([categoria = '', producto = '', descripcion = '', precio = ''], i) => {
+        const numeroFila = i + 2; // +1 por el encabezado, +1 porque las hojas empiezan en 1
+        const id = idPorNombre.get(normalizar(categoria));
+        const valor = leerPrecio(precio);
+        if (!producto.trim()) return console.warn(`Hoja Productos, fila ${numeroFila}: sin nombre de producto, se omite.`);
+        if (!id) return console.warn(`Hoja Productos, fila ${numeroFila} (${producto}): categoría "${categoria}" no existe, se omite.`);
+        if (valor === null) return console.warn(`Hoja Productos, fila ${numeroFila} (${producto}): precio "${precio}" inválido, se omite.`);
+        productos.push({ categoria: id, producto: producto.trim(), descripcion: descripcion.trim(), precio: valor });
+    });
+    return productos;
+};
+
+// Filas de "Config" (clave, valor) -> horario y menú del día
+const configDesdeHoja = (filas) => {
+    const config = { items: [], notas: [], precio: null, horario: null };
+    filas.forEach(([clave = '', valor = '']) => {
+        const v = valor.trim();
+        if (!v) return;
+        switch (normalizar(clave)) {
+            case 'horario': config.horario = v; break;
+            case 'menu_del_dia_item': config.items.push(v); break;
+            case 'menu_del_dia_nota': config.notas.push(v); break;
+            case 'menu_del_dia_precio': config.precio = leerPrecio(v); break;
+            default: console.warn(`Hoja Config: clave desconocida "${clave}".`);
+        }
+    });
+    return config;
+};
+
+// Superpone los datos de la hoja sobre menu.json. Cada pestaña falla por separado hacia el respaldo
+const aplicarHoja = async (datos) => {
+    const [productos, config] = await Promise.allSettled([pedirCSV(HOJA.productos), pedirCSV(HOJA.config)]);
+
+    if (productos.status === 'fulfilled') {
+        const lista = productosDesdeHoja(productos.value, datos.categorias);
+        if (lista.length) datos.productos = lista;
+        else console.warn('La hoja Productos no trae productos válidos; se usa menu.json.');
+    } else {
+        console.warn('No se pudo leer la hoja Productos; se usa menu.json.', productos.reason);
+    }
+
+    if (config.status === 'fulfilled') {
+        const c = configDesdeHoja(config.value);
+        if (c.horario) datos.horario = c.horario;
+        // Si la hoja no trae platos, el menú del día se oculta
+        datos.menuDelDia = { ...datos.menuDelDia, items: c.items, precio: c.precio, notas: c.notas };
+    } else {
+        console.warn('No se pudo leer la hoja Config; se usa menu.json.', config.reason);
+    }
+};
+
+const cargarMenu = async () => {
+    try {
+        const respuesta = await fetch(RUTA_MENU);
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+        const datos = await respuesta.json();
+        await aplicarHoja(datos);
+        renderizarMenu(datos);
+    } catch (error) {
+        console.error('Error cargando el menú:', error);
+        mostrarError();
+    }
+};
+
+// Scroll suave con offset de 100px. Delegación de eventos: los enlaces se generan dinámicamente
+document.addEventListener('click', (e) => {
+    const enlace = e.target.closest('a[href^="#"]');
+    if (!enlace) return;
+    const destino = document.getElementById(decodeURIComponent(enlace.hash.slice(1)));
+    if (!destino) return;
+    e.preventDefault();
+    window.scrollTo({
+        top: destino.getBoundingClientRect().top + window.scrollY - 100,
+        behavior: 'smooth',
+    });
+});
+
+document.addEventListener('DOMContentLoaded', cargarMenu);

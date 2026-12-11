@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Menu María Felix</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+<div class="cuerpo">
+  <!-- Logo -->
+  <div id="logo" class="contenedor">
+    <img src="img/logo_2.png" width="150px" alt="María Félix">
+  </div>
+
+  <!-- Barra de navegación: los slides se generan desde menu.json -->
+  <div class="top-bar contenedor">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper" id="carrusel"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </div>
+
+  <!-- Secciones del menú: se generan desde menu.json -->
+  <main id="menu"></main>
+
+  <div class="colophon">
+    <h4>Horario de atención</h4>
+    <p id="horario"></p>
+  </div>
+
+  <div class="credito">
+    <iframe src="https://gorilabs.com/brand_dark.html" scrolling="no" name="qa" id="qa" width="75" height="32" frameborder="0" align="middle"></iframe>
+  </div>
+</div>
+
+<script src="menu-script.js"></script>
+</body>
+</html>
